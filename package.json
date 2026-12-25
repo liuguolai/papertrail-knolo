@@ -1,0 +1,20 @@
+{
+  "name": "papertrail-lot-recall-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test ledger.test.mjs",
+    "demo": "node replay.mjs",
+    "build": "node replay.mjs --build"
+  },
+  "devDependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/mcp": "0.2.4"
+  }
+}

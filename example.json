@@ -1,0 +1,36 @@
+{
+  "nodes": [
+    { "id": "misprint", "kind": "source", "units": 6, "flagged": 6 },
+    { "id": "clean", "kind": "source", "units": 6, "flagged": 0 },
+    { "id": "fresh", "kind": "source", "units": 2, "flagged": 0 },
+    { "id": "sort", "kind": "transfer" },
+    { "id": "repack", "kind": "transfer" },
+    { "id": "parcel-hill", "kind": "dispatch" },
+    { "id": "parcel-wharf", "kind": "dispatch" },
+    { "id": "parcel-pier", "kind": "dispatch" },
+    { "id": "hill", "kind": "customer" },
+    { "id": "wharf", "kind": "customer" },
+    { "id": "returns", "kind": "return" },
+    { "id": "hold", "kind": "stock" },
+    { "id": "waste", "kind": "waste" }
+  ],
+  "moves": [
+    { "id": "M01", "from": "misprint", "to": "hold", "units": 1 },
+    { "id": "M02", "from": "misprint", "to": "sort", "units": 5 },
+    { "id": "M03", "from": "clean", "to": "waste", "units": 1 },
+    { "id": "M04", "from": "clean", "to": "sort", "units": 5 },
+    { "id": "M05", "from": "sort", "to": "parcel-hill", "units": 6 },
+    { "id": "M06", "from": "sort", "to": "repack", "units": 4 },
+    { "id": "M07", "from": "fresh", "to": "repack", "units": 2 },
+    { "id": "M08", "from": "repack", "to": "parcel-wharf", "units": 3 },
+    { "id": "M09", "from": "repack", "to": "parcel-pier", "units": 3 },
+    { "id": "M10", "from": "parcel-hill", "to": "hill", "units": 5 },
+    { "id": "M11", "from": "parcel-hill", "to": "returns", "units": 1 },
+    { "id": "M12", "from": "parcel-wharf", "to": "wharf", "units": 3 },
+    { "id": "M13", "from": "parcel-pier", "to": "returns", "units": 3 }
+  ],
+  "groups": [
+    { "id": "customers", "members": ["hill", "wharf"] },
+    { "id": "packed", "members": ["hill", "wharf", "returns"] }
+  ]
+}

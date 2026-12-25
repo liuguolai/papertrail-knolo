@@ -1,0 +1,22 @@
+[
+  {
+    "id": "balance",
+    "query": "balanced notebook ledger",
+    "rule": "Require a balanced notebook ledger before giving a quantity. Each labelled lot must have an origin. Count positive whole notebooks once, from source through transfers to explicit destinations including waste. Every transfer node must balance. Stop for duplicate identifiers, unknown endpoints, cycles, missing destinations or unsafe arithmetic. An incomplete record calls for review, never a zero."
+  },
+  {
+    "id": "bounds",
+    "query": "mixed parcel bounds",
+    "rule": "Report mixed parcel bounds, not a guessed allocation. Units remain intact. Each transfer is a shared capacity for flagged and clear units. Across all routings compatible with the ledger, find the most flagged units that could reach the chosen destinations. For the lower bound subtract the most clear units that could reach them from their total. Keep individual and joint intervals separate. Marginal maxima may compete for the same stock."
+  },
+  {
+    "id": "returns",
+    "query": "returned copies custody",
+    "rule": "Count returned copies in their final custody. A dispatch followed by a return is a transfer node. Record only the copies still outside at a customer endpoint and count the remainder at the returns desk, even if the parcel originally went to a single customer. A zero current balance does not clear historical shipments. Trace history separately from the present location."
+  },
+  {
+    "id": "triage",
+    "query": "parcel review queue",
+    "rule": "In the parcel review queue, label positive minimum as certain, zero minimum with a positive maximum as possible, and zero maximum as excluded under the supplied records. Hold possible and certain stock for manual reconciliation, including returned stock. Review affected customer parcels and their dispatch history. Never infer actual unit identity, send notices or release inventory from this analysis."
+  }
+]
