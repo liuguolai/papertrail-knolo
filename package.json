@@ -1,6 +1,6 @@
 {
   "name": "papertrail-lot-recall-demo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
@@ -8,7 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test ledger.test.mjs",
+    "test": "node --test ledger.test.mjs gate.test.mjs review.test.mjs",
     "demo": "node replay.mjs",
     "build": "node replay.mjs --build"
   },

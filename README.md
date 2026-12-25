@@ -1,81 +1,65 @@
 # Papertrail
 
-**How many misprinted notebooks are still with customers?** A packing list shows eight copies outside. Hill could have five misprints and Wharf could have three. Only five misprints ever reached the sorting table. A recall assistant that adds the two estimates would count some notebooks twice.
+**Hill could have five misprinted notebooks. Wharf could have three. Could they have eight together?**
 
-This small, offline example gives a Knolo host four reusable operating rules and a separate, exact calculator for mixed lots. A reviewer can trace each recommendation to a retrieved rule and check each number independently. All records are fictional.
+No. Only five misprints entered sorting. At most four came back. The customers still hold **1 to 5** between them, even though each could individually hold zero. A third parcel came back in full. Its dispatch still needs review.
 
-| Custody question | Defensible range | Evidence to examine |
-| --- | ---: | --- |
-| Customers combined, now | 1–5 | Five flagged copies left sorting, at most four copies came back |
-| Hill, now | 0–5 | One of the original six was returned |
-| Wharf, now | 0–3 | Its repack also received two clean copies |
-| Pier, now | 0 | Its whole parcel was returned |
-| Pier, at dispatch | 0–3 | The returns give no unit identities |
-| Retained stock | 1–1 | One misprint went directly to the hold shelf |
-| Waste | 0–0 | One clean copy went directly to waste |
+Papertrail gives a Knolo host a way to defend both parts of a recall answer. A receipt identifies the operating rule the host retrieved. A separate, checkable allocation and capacity limit show why each reported endpoint is exact under the records supplied.
 
-## Run the review
+## Try to break the answer
 
-Use Node.js 22+ and npm. The calculator and its tests use only the standard library.
+[Download the repository](https://github.com/liuguolai/papertrail-knolo/archive/refs/heads/main.zip), extract it and open [explore.html](explore.html) locally. Choose **Try 5 + 3**, then **Minimum**. Trace all 13 moves. The offline page enumerates 26 allocations across 17 feasible customer pairs for this fictional ledger.
+
+| Where the five sorted misprints could be | Hill | Wharf | Hill return | Pier return |
+| --- | ---: | ---: | ---: | ---: |
+| Minimum still outside | 0 | 1 | 1 | 3 |
+| Maximum still outside | 5 | 0 | 0 | 0 |
+
+With Node.js 22+ you can check the [saved report](review.json) without installing packages. Change the maximum of `customers` to 8 in a copy. Even with all four original citations, the checker rejects it. It checks the arithmetic without running the optimizer and compares the rule links with the saved evidence.
 
 ```sh
-node --test ledger.test.mjs
-node ledger.mjs example.json
-node ledger.mjs example.json --json
+node check.mjs example.json review.json
+npm test
 ```
 
-The suite covers 53 tests on Node 24.14.0. It includes an independent enumeration of small ledgers, comparing 1,323 extrema pairs across terminals, groups and historical parcels. Try removing move M11 from a copy of the example. The calculator must reject the imbalance rather than quietly counting the sixth Hill copy as still outside.
-
-For the complete evidence path, install the pinned packages once in a clean folder. After installation the demo runs offline without a model, service account, vector database or API key.
+## Replay with Knolo
 
 ```sh
-npm ci --ignore-scripts --no-audit --no-fund
+npm ci --include=dev --ignore-scripts --no-audit --no-fund
 npm run demo
 ```
 
-The [replay client](replay.mjs) mounts the shipped [image](skills.v5) in a disposable location, using the CLI mount command, a read-only [policy](policy.json) and the official stdio MCP server. It checks the image, runs four real searches and retrieves each exact card at the returned state root. Each full match must return one expected object and the [source text](rules.json). The script exports fresh redacted receipts, verifies and cites them, and also verifies the four original files against the captured [CLI outputs](evidence.json).
+The [host](replay.mjs) runs offline after installation. It mounts [skills.v5](skills.v5), checks the pin, searches and retrieves all four rule cards over MCP, exports fresh redacted receipts and runs the official CLI verify and cite commands on fresh and shipped bundles. It rejects a valid receipt used for the wrong question, abstains on partial and empty results, and checks that a damaged image cannot produce a citation.
 
-The report prints the saved receipt IDs beside the calculated claims. A partial match on “unit” cannot support an insurance answer. A query about premiums returns nothing. The client checks both cases and verifies that a changed disposable image produces no citation. A mismatch or unbalanced input fails before the review briefing. Fresh receipt IDs can differ.
-
-## Inspect one answer
-
-| Question for the host | Exact query | Portable bundle |
+| Answer section | Query | Saved receipt |
 | --- | --- | --- |
-| Can these counts be reconciled? | balanced notebook ledger | [balance](balance.receipt.json) |
-| May I add these two worst cases? | mixed parcel bounds | [bounds](bounds.receipt.json) |
-| Did a complete return erase a dispatch? | returned copies custody | [returns](returns.receipt.json) |
-| Which inventory needs human review? | parcel review queue | [triage](triage.receipt.json) |
+| Source totals | balanced notebook ledger | [balance](balance.receipt.json) |
+| Individual and joint limits | mixed parcel bounds | [bounds](bounds.receipt.json) |
+| Dispatch history | returned copies custody | [returns](returns.receipt.json) |
+| Human review queues | parcel review queue | [triage](triage.receipt.json) |
 
-```sh
-node node_modules/@knolo/cli/bin/knolo.mjs receipt verify bounds.receipt.json --pack skills.v5
-node node_modules/@knolo/cli/bin/knolo.mjs receipt cite bounds.receipt.json --pack skills.v5
-```
-
-The [pin](pin.json) is for the distributed bytes. Line endings matter for the citation bundle.
+[Raw verify and cite outputs](evidence.json) · [Readable cards](rules.json) · [Pin](pin.json)
 
 ```text
 sha256     9bd6d290bb244d29d515494a22225faa21611654f2556bd7737bfc5979b1835a
 stateRoot  sha256-2846e0cfa25b72c3c530a3a473d23a7cca7fff0ba27fd02018ebe2df23a69887
 ```
 
-A receipt verifies retrieval integrity for the rule. It cannot establish the truth of a warehouse record or certify a calculated result. Any change to rules or release evidence calls for a fresh review. In a **separate working copy**, `npm run build` uses Box 0.1.2 to build, export and replace local release artefacts from the four cards. It sets up isolated roots, including empty private scopes. Compare the new pin and receipts before sharing. CLI 6.2.11 and MCP 0.2.4 follow the [pack guide](https://github.com/HiveForensics-AI/knolo-core/blob/main/docs/guides/pack-share-mount.md) and [receipt workflow](https://github.com/HiveForensics-AI/knolo-core/blob/main/docs/guides/receipt-bundle.md).
+## Give a second agent a review
 
-## Use another ledger
+In [bridge.json](bridge.json), four misprints exist and two customers could each have one. Only **one** notebook crossed from the mixed lot to packing. Try the same host on that ledger and send its output to a separate checker.
 
-Keep the [example](example.json) as a test fixture. Run the calculator against a separate file. Use one unit of measure throughout, positive integral transfers with unique IDs, and a fresh node for every handling stage. Record a return at a later node even when it reaches the same building. Each source declares its total and flagged count. Transfer nodes account for every incoming copy. A dispatch splits current outside custody from returned copies. Terminal kinds are customer, return, stock and waste. Each group names distinct terminals to bound together. Do not put real customer data in a public pack.
+```sh
+node replay.mjs bridge.json --json > bridge-review.json
+node check.mjs bridge.json bridge-review.json
+```
 
-The JSON object must contain exactly three arrays. IDs are unique across arrays and use ASCII letters, digits, dots, underscores or hyphens, starting with a letter or digit. Use plain safe integer counts. For untrusted input use the CLI so duplicate JSON keys and fractional number tokens are checked before analysis.
+Expect 12 checked endpoints for the bridge and 20 for the first example. The report carries the ledger digest, four citations, both complete routings for every interval and human review queues. The checker requires the corresponding ledger and a trusted checkout. Only fixed rule queries go to MCP. Keep reports with private movement IDs local.
 
-| Array | Fields | Contract |
-| --- | --- | --- |
-| nodes | id, kind | A source also needs units and flagged. Internal kinds are transfer and dispatch. |
-| moves | id, from, to, units | Only dispatch feeds a customer or return. Each parcel has at most one remaining customer. |
-| groups | id, members | Members are terminal IDs. Use an empty groups array if no joint answer is needed. |
+See the [host and input guide](REVIEW.md) for the reusable [receipt check](gate.mjs), proof format, assumptions, rebuild and negative tests. Reproduced on Windows with Node 24.14.0. All 104 tests passed, including comparison of 1,323 intervals to exhaustive enumeration.
 
-**Why the bounds are attainable.** Each observed edge fixes the sum of the clear and flagged flows. Maximise one colour into the target set, using the recorded numbers as edge capacities and the available colour at each source. In this balanced acyclic graph any unused supply can continue downstream over spare capacity to the other destinations. If more could reach a target the flow would not have been maximal. Filling the remaining units with the other colour preserves every edge total. Integral capacities give whole notebooks. The minimum equals the target total less the maximum attainable clear count. Rerun this argument with the whole group as one destination to capture shared bottlenecks.
+## Scope and licence
 
-This assumes freely mixed, intact units. Labelled serials, conversion yields, uncertain counts and unrecorded custody need a different model. Use the output to prioritise manual inspection. No notifications or inventory changes are made.
+The model assumes intact units, complete counts and free mixing. A receipt establishes retrieval integrity. The physical records remain unverified. Papertrail sends no notices and releases no inventory.
 
-## Licence and provenance
-
-Original contribution for the [Knolo challenge, Lane 3](https://github.com/HiveForensics-AI/knolo-core/issues/294), released under [Apache-2.0](LICENSE). OpenAI Codex agents wrote and tested the implementation, synthetic ledger, cards and documentation for the human entrant. Upstream tools retain their own licences. No private memory, transcripts, customer records or credentials are included.
+Original [Knolo Lane 3 submission](https://github.com/HiveForensics-AI/knolo-core/issues/294#issuecomment-8058540568), [Apache-2.0](LICENSE). OpenAI Codex agents designed, wrote and tested the code, rule cards, synthetic examples and documentation for the human entrant. No private records or transcripts are included. Upstream tools retain their own licences.

@@ -1,0 +1,24 @@
+{
+  "nodes": [
+    { "id": "mixed", "kind": "source", "units": 6, "flagged": 4 },
+    { "id": "fresh", "kind": "source", "units": 3, "flagged": 0 },
+    { "id": "reserve", "kind": "stock" },
+    { "id": "desk", "kind": "transfer" },
+    { "id": "pack-a", "kind": "dispatch" },
+    { "id": "pack-b", "kind": "dispatch" },
+    { "id": "north", "kind": "customer" },
+    { "id": "south", "kind": "customer" }
+  ],
+  "moves": [
+    { "id": "set-aside", "from": "mixed", "to": "reserve", "units": 5 },
+    { "id": "bridge", "from": "mixed", "to": "desk", "units": 1 },
+    { "id": "refill", "from": "fresh", "to": "desk", "units": 3 },
+    { "id": "split-a", "from": "desk", "to": "pack-a", "units": 2 },
+    { "id": "split-b", "from": "desk", "to": "pack-b", "units": 2 },
+    { "id": "send-a", "from": "pack-a", "to": "north", "units": 2 },
+    { "id": "send-b", "from": "pack-b", "to": "south", "units": 2 }
+  ],
+  "groups": [
+    { "id": "retail", "members": ["north", "south"] }
+  ]
+}

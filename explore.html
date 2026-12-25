@@ -1,0 +1,232 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Papertrail · The eight-copy puzzle</title>
+<style>
+  :root { --ink:#122e36; --blue:#154fba; --line:#c7d4d6; --rust:#aa3213; --muted:#425e65 }
+  * { box-sizing:border-box }
+  body { margin:0; color:var(--ink); background:#f3f5f2; font:16px/1.5 system-ui,sans-serif }
+  main { max-width:1080px; margin:auto; padding:0 24px 32px }
+  header, .bar, .tools, .tally, .brand { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+  header, .bar, .tally { justify-content:space-between }
+  header { padding:22px 0; border-bottom:1px solid var(--line) }
+  .brand { font-size:21px; font-weight:800; letter-spacing:-.05em }
+  .small, th, .axis { font:600 12px/1.5 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.08em }
+  .small, .axis, .hint, footer { color:var(--muted) }
+  h1, h2, p { margin:0 }
+  h1 { margin:28px 0 10px; font-size:clamp(28px,4vw,48px); line-height:1.09; letter-spacing:-.05em }
+  h2 { font-size:20px; letter-spacing:-.03em; line-height:1.25 }
+  .lead { max-width:76ch; font-size:17px }
+  .tools { gap:8px; margin:22px 0 16px }
+  button, summary { cursor:pointer; color:var(--ink) }
+  button { border:1px solid var(--line); background:white; border-radius:8px; font:inherit; font-weight:650; padding:9px 15px }
+  button:hover { border-color:var(--blue); box-shadow:inset 0 0 0 1px var(--blue) }
+  :focus-visible { outline:3px solid var(--ink); outline-offset:3px }
+  .panels { display:grid; grid-template-columns:1fr 1.13fr; gap:16px }
+  section, details { border:1px solid var(--line); border-radius:16px; background:white; padding:24px }
+  .hint, footer, .alt { font-size:14px }
+  .hint { margin-top:8px }
+  #matrix { display:grid; grid-template-columns:20px 20px repeat(6,minmax(0,1fr)); gap:6px; align-items:center; text-align:center; margin:20px 0 }
+  .axis { grid-column:3/9; font-weight:bold }
+  .vertical { grid-column:1; grid-row:3/7; writing-mode:vertical-rl; transform:rotate(180deg); justify-self:center }
+  .index { color:var(--muted); font:600 14px/1.4 ui-monospace,monospace }
+  #matrix button { padding:0; height:46px; border-color:transparent; font-size:18px; font-variant-numeric:tabular-nums; background:#e2edff; color:#103f91 }
+  #matrix .impossible { background:repeating-linear-gradient(135deg,#fff6ef,#fff6ef 4px,#f9e8dd 4px,#f9e8dd 6px); color:var(--rust) }
+  #matrix [aria-pressed="true"] { color:white; background:var(--blue); outline:2px solid var(--blue); outline-offset:1px }
+  #matrix .impossible[aria-pressed="true"] { background:var(--rust); outline-color:var(--rust) }
+  #matrix button:focus-visible { outline:3px solid var(--ink); outline-offset:2px }
+  .result { border-top:4px solid var(--blue); padding-top:21px }
+  .result.blocked { border-color:var(--rust) }
+  .result h2 { color:var(--blue); font-size:25px; margin:8px 0 }
+  .blocked h2 { color:var(--rust) }
+  #reason { line-height:1.4 }
+  .tally { margin-top:18px; border-top:1px solid var(--line); padding-top:12px; gap:4px }
+  .books { display:flex; gap:4px; flex-wrap:wrap; margin-top:8px }
+  .book { display:inline-block; width:24px; height:32px; border:1px solid #8da8ae; border-left:4px solid #8da8ae; border-radius:2px 5px 5px 2px; background:#e7eeee; position:relative }
+  .flag { background:#fdd6b5; border-color:var(--rust) }
+  .flag::before { content:"!"; position:absolute; inset:0; display:grid; place-items:center; font:bold 18px system-ui; color:#82280c }
+  .brand .book { transform:rotate(-10deg); background:var(--blue); border-color:var(--ink); box-shadow:4px 4px #f2ad65 }
+  .break { margin-left:12px }
+  .alt { padding:5px 10px; color:var(--blue) }
+  #split { margin-top:16px }
+  details { margin:16px 0; padding:16px 24px }
+  summary { font-weight:650 }
+  table { border-collapse:collapse; width:100%; margin-top:16px; font-variant-numeric:tabular-nums; text-align:left }
+  td, th { padding:6px 4px; border-bottom:1px solid var(--line) }
+  td:last-child, th:last-child { text-align:right }
+  @media(max-width:840px) {
+    .panels { grid-template-columns:1fr }
+    main { max-width:580px; padding:0 12px 28px }
+    section, details { padding:16px }
+    header { padding:14px 0 }
+    .small { font-size:11px }
+    .tools button { flex:1; font-size:14px; padding:10px 4px }
+    #matrix { gap:5px; grid-template-columns:12px 14px repeat(6,minmax(0,1fr)); margin:12px 0 }
+    #matrix button { height:38px; font-size:16px }
+    .book { width:22px; height:30px }
+    table { font-size:13px }
+  }
+</style>
+<main>
+  <header>
+    <div class="brand"><span class="book" aria-hidden="true"></span>Papertrail</div>
+    <span class="small">Offline / Fictional ledger</span>
+  </header>
+  <h1>How many misprints are still out?</h1>
+  <p class="lead">Hill kept five notebooks and Wharf kept three. All five at Hill could be misprinted.
+    So could all three at Wharf. Can both be true at once?</p>
+  <noscript>This offline exercise needs JavaScript. The answer is 1 to 5. The sorter received only five misprints and four notebooks came back.</noscript>
+  <div class="tools">
+    <button id="min">Minimum</button><button id="max">Maximum</button>
+    <button id="eight">Try 5 + 3</button><button id="zero">Try zero</button>
+  </div>
+  <div class="panels">
+    <section>
+      <h2>Choose a pair of counts</h2>
+      <p class="hint">Pick a column for Hill and a row for Wharf. Each cell shows their combined misprints. Try a striped × to see why it fails.</p>
+      <div id="matrix" role="group" aria-label="Possible counts of misprints by customer">
+        <span class="axis">Hill →</span><span class="axis vertical">Wharf</span>
+      </div>
+      <p id="summary" class="small"></p>
+    </section>
+    <section class="result" id="panel">
+      <div role="status" aria-atomic="true">
+        <div class="small" id="pair"></div>
+        <h2 id="outcome"></h2>
+        <p id="reason"></p>
+      </div>
+      <div id="allocation">
+        <div class="tally"><strong>Still outside</strong><span id="kept"></span></div>
+        <div id="outside" class="books" aria-hidden="true"></div>
+        <div class="tally"><strong>Returned</strong><span id="back"></span></div>
+        <div id="inside" class="books" aria-hidden="true"></div>
+        <div class="bar" id="split">
+          <span class="hint">! marks a possible misprint in this allocation.</span>
+          <button class="alt" id="swap">Swap return route</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <details id="details">
+    <summary>Trace the selected allocation through all 13 moves</summary>
+    <p class="hint">One of six misprints went straight to the hold shelf. The other five mixed with five clean copies.
+      Four notebooks from that mix joined two fresh, clean copies at repack. Pier sent its whole parcel back.</p>
+    <table>
+      <thead><tr><th>Move</th><th>From → To</th><th>Misprints / units</th></tr></thead>
+      <tbody id="moves"></tbody>
+    </table>
+  </details>
+  <footer>Every allocation is hypothetical. The page enumerates the fixed example.json by whole-copy counts.
+    It cannot identify individual notebooks. For Knolo receipt verification, run the separate replay described in the README.</footer>
+</main>
+<script>
+  // Five flagged units leave sorting. Hill returns one unit and Pier returns three.
+  // Once Hill, Wharf and Hill's return are fixed, conservation fixes all other moves.
+  function enumerate() {
+    const routes = [];
+    for (let hill = 0; hill <= 5; hill++) {
+      for (let wharf = 0; wharf <= 3; wharf++) {
+        for (let back = 0; back <= 1; back++) {
+          const pier = 5 - hill - wharf - back;
+          if (pier < 0 || pier > 3 || wharf + pier > 4) continue;
+          const flagged = [1, 5, 0, 0, hill + back, wharf + pier, 0, wharf, pier, hill, back, wharf, pier];
+          routes.push({ hill, wharf, back, pier, flagged });
+        }
+      }
+    }
+    return routes;
+  }
+
+  const moves = [
+    ['Misprint → Hold',1], ['Misprint → Sort',5], ['Clean → Waste',1], ['Clean → Sort',5],
+    ['Sort → Hill parcel',6], ['Sort → Repack',4], ['Fresh → Repack',2], ['Repack → Wharf parcel',3],
+    ['Repack → Pier parcel',3], ['Hill parcel → Hill',5], ['Hill parcel → Returns',1],
+    ['Wharf parcel → Wharf',3], ['Pier parcel → Returns',3]
+  ];
+  const routes = enumerate();
+  const choices = (h, w) => routes.filter(r => r.hill === h && r.wharf === w);
+  const byId = id => document.getElementById(id);
+  const cells = [];
+  const matrix = byId('matrix');
+  function index(n, col, row) {
+    const label = document.createElement('span');
+    label.className = 'index';
+    label.style.gridArea = row + '/' + col;
+    label.textContent = n;
+    matrix.append(label);
+  }
+  for (let h = 0; h <= 5; h++) index(h, h + 3, 2);
+  for (let w = 0; w <= 3; w++) {
+    index(w, 2, w + 3);
+    for (let h = 0; h <= 5; h++) {
+      const cell = document.createElement('button');
+      const ok = choices(h, w).length > 0;
+      cell.style.gridArea = (w + 3) + '/' + (h + 3);
+      cell.classList.toggle('impossible', !ok);
+      cell.textContent = ok ? h + w : '×';
+      cell.setAttribute('aria-label', 'Hill ' + h + ', Wharf ' + w + (ok ? ', total ' + (h + w) : ', impossible'));
+      cell.onclick = () => select(h, w);
+      cells.push({ cell, h, w, ok });
+      matrix.append(cell);
+    }
+  }
+  byId('summary').textContent = cells.filter(c => c.ok).length + ' feasible pairs · ' + routes.length + ' allocations';
+
+  function books(target, n, flagged, m, other) {
+    const strip = byId(target);
+    strip.replaceChildren();
+    for (let i = 0; i < n + m; i++) {
+      const book = document.createElement('span');
+      book.className = 'book';
+      book.classList.toggle('flag', i < n ? i < flagged : i - n < other);
+      book.classList.toggle('break', i === n);
+      strip.append(book);
+    }
+  }
+
+  function select(h, w, route = 0) {
+    const variants = choices(h, w);
+    const selected = variants[route];
+    const total = h + w;
+    for (const c of cells) c.cell.setAttribute('aria-pressed', String(h === c.h && w === c.w));
+    byId('panel').classList.toggle('blocked', !selected);
+    byId('pair').textContent = 'Hill ' + h + ' + Wharf ' + w + ' = ' + total;
+    byId('allocation').hidden = byId('details').hidden = !selected;
+    byId('moves').replaceChildren();
+    if (!selected) {
+      byId('outcome').textContent = 'Impossible together';
+      byId('reason').textContent = total === 0
+        ? 'All five misprints would need to come back. Only four notebooks came back, so at least one misprint is still outside.'
+        : 'Only five misprints entered sorting. This combination needs ' + total + '. The two customer estimates draw on the same five copies.';
+      return;
+    }
+    const { back, pier, flagged } = selected;
+    byId('outcome').textContent = total + ' of 8 could be misprinted';
+    byId('reason').textContent = (total === 1 ? 'At the minimum, all four returns are misprinted.'
+      : total === 5 ? 'At the maximum, all five sorted misprints stayed outside.'
+      : total === 4 ? 'One of the five sorted misprints came back.'
+      : (5 - total) + ' of the five sorted misprints came back.')
+      + ' This route puts ' + back + ' in Hill’s return and ' + pier + ' in Pier’s.';
+    byId('kept').textContent = 'Hill ' + h + '/5 · Wharf ' + w + '/3';
+    byId('back').textContent = 'Hill ' + back + '/1 · Pier ' + pier + '/3';
+    books('outside', 5, h, 3, w);
+    books('inside', 1, back, 3, pier);
+    byId('swap').hidden = variants.length < 2;
+    byId('swap').onclick = () => select(h, w, (route + 1) % variants.length);
+    moves.forEach(([label, units], i) => {
+      const row = byId('moves').insertRow();
+      row.insertCell().textContent = 'M' + String(i + 1).padStart(2, '0');
+      row.insertCell().textContent = label;
+      row.insertCell().textContent = flagged[i] + ' / ' + units;
+    });
+  }
+  byId('min').onclick = () => select(0, 1);
+  byId('max').onclick = () => select(5, 0);
+  byId('eight').onclick = () => select(5, 3);
+  byId('zero').onclick = () => select(0, 0);
+  select(0, 1);
+</script>
+</html>

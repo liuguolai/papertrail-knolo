@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { analyse } from './ledger.mjs';
+import { checkReport } from './check.mjs';
 
 const sample = readFileSync(new URL('./example.json', import.meta.url), 'utf8');
 const example = () => JSON.parse(sample);
@@ -36,7 +37,9 @@ test('every copy at Pier was returned, but dispatch to Pier still warrants revie
   assert.deepEqual(at(dispatches, 'parcel-pier'), {
     id: 'parcel-pier', min: 0, max: 3, units: 3, status: 'possible', outside: 0, returned: 3,
   });
-  assert.deepEqual(review.hold, ['hill', 'wharf', 'returns', 'hold']);
+  assert.deepEqual(review.hold, ['returns', 'hold']);
+  assert.deepEqual(review.customers, ['hill', 'wharf']);
+  assert.deepEqual(review.wasteRecords, []);
   assert.deepEqual(review.history, ['parcel-hill', 'parcel-wharf', 'parcel-pier']);
 });
 
@@ -53,7 +56,7 @@ test('all clear inputs leave the manual queue empty', () => {
   const data = example();
   data.nodes[0].flagged = 0;
   const r = analyse(data);
-  assert.deepEqual(r.review, { hold: [], history: [] });
+  assert.deepEqual(r.review, { hold: [], customers: [], wasteRecords: [], history: [] });
   for (const row of [...r.destinations, ...r.dispatches, ...r.groups]) {
     assert.equal(row.status, 'excluded');
     assert.equal(row.max, 0);
@@ -67,7 +70,8 @@ test('all misprinted stock includes every return and even recorded waste', () =>
   for (const row of [...r.destinations, ...r.dispatches, ...r.groups]) {
     assert.deepEqual(amount(row), [row.units, row.units, row.units, 'certain']);
   }
-  assert(r.review.hold.includes('waste'));
+  assert.deepEqual(r.review.wasteRecords, ['waste']);
+  assert(!r.review.hold.includes('waste'));
 });
 
 test('routing can require an augmenting path that undoes a previous choice', () => {
@@ -191,7 +195,8 @@ test('exhaustive small ledgers agree on every nonempty terminal group and both d
       };
       const brute = enumerate(data);
       assert(brute.length);
-      const r = analyse(data);
+      const r = analyse(data, { proof: true });
+      assert.equal(checkReport(data, r), 42);
       for (const row of [...r.dispatches, ...r.destinations, ...r.groups]) {
         const ids = row.members ?? [row.id];
         const counts = brute.map(state => ids.reduce((n, id) => n + state.get(id), 0));

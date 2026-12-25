@@ -1,0 +1,693 @@
+{
+  "version": "papertrail-review-v1",
+  "mode": "human-review-only",
+  "ledgerSha256": "b8fbc4e0c517301e609988f9b5ec354af75cc03f1dc4cc7057e0b3f8496296e2",
+  "pin": {
+    "sha256": "9bd6d290bb244d29d515494a22225faa21611654f2556bd7737bfc5979b1835a",
+    "stateRoot": "sha256-2846e0cfa25b72c3c530a3a473d23a7cca7fff0ba27fd02018ebe2df23a69887"
+  },
+  "citations": {
+    "totals": {
+      "query": "balanced notebook ledger",
+      "objectId": "sha256-540c359fdd0f576a4b48ddfe65e2bbb3229968e21a781b0ab3e910dceceda4c0",
+      "receiptId": "qr_3b000c8187ac4533bfd1c54d",
+      "bundleSha256": "sha256-4247e4dabfe0ba135d94e7ecc4bb31503a7710cf4a716fb9b82d78d6ad5ef36c"
+    },
+    "destinationsAndGroups": {
+      "query": "mixed parcel bounds",
+      "objectId": "sha256-667cbe18082eb91ebb985c64dacf57157f86425c3044a4c6c3e56959f27b6e1e",
+      "receiptId": "qr_cddd094f78614d48b91e4fe3",
+      "bundleSha256": "sha256-2b1e53459129a4578298c94f79f393092f1510f56ff84ef3e828d005c96c3031"
+    },
+    "dispatchHistory": {
+      "query": "returned copies custody",
+      "objectId": "sha256-522599fa553390eb644eb3a91ce19d6cff22bd66547e26b805809c2f313d0fe8",
+      "receiptId": "qr_2dc68a1938034a76b1839bec",
+      "bundleSha256": "sha256-7283cc6d7c3928b007f408c3e443466e56e5f0f281593d1a0070291e54b394d8"
+    },
+    "reviewQueues": {
+      "query": "parcel review queue",
+      "objectId": "sha256-442e08914d49921f8478a277b5aedc9144ae216a55973cb467d2d37147fe8a82",
+      "receiptId": "qr_a059b089ae754917b0ff53ee",
+      "bundleSha256": "sha256-b32c034297166a4c10d8d598f96fde5c3c23e975948aa7a3197754cb00ec0138"
+    }
+  },
+  "report": {
+    "totals": {
+      "units": 14,
+      "flagged": 6
+    },
+    "destinations": [
+      {
+        "id": "hill",
+        "kind": "customer",
+        "units": 5,
+        "min": 0,
+        "max": 5,
+        "status": "possible",
+        "proof": {
+          "min": {
+            "flaggedByMove": {
+              "M01": 1,
+              "M02": 5,
+              "M03": 0,
+              "M04": 0,
+              "M07": 0,
+              "M05": 1,
+              "M06": 4,
+              "M10": 0,
+              "M11": 1,
+              "M08": 1,
+              "M09": 3,
+              "M12": 1,
+              "M13": 3
+            },
+            "sourceSide": [
+              "clean",
+              "fresh",
+              "repack",
+              "parcel-wharf",
+              "parcel-pier",
+              "wharf",
+              "returns",
+              "waste"
+            ]
+          },
+          "max": {
+            "flaggedByMove": {
+              "M01": 1,
+              "M02": 5,
+              "M03": 0,
+              "M04": 0,
+              "M07": 0,
+              "M05": 5,
+              "M06": 0,
+              "M10": 5,
+              "M11": 0,
+              "M08": 0,
+              "M09": 0,
+              "M12": 0,
+              "M13": 0
+            },
+            "sourceSide": [
+              "misprint",
+              "hold"
+            ]
+          }
+        }
+      },
+      {
+        "id": "wharf",
+        "kind": "customer",
+        "units": 3,
+        "min": 0,
+        "max": 3,
+        "status": "possible",
+        "proof": {
+          "min": {
+            "flaggedByMove": {
+              "M01": 1,
+              "M02": 5,
+              "M03": 0,
+              "M04": 0,
+              "M07": 0,
+              "M05": 2,
+              "M06": 3,
+              "M10": 1,
+              "M11": 1,
+              "M08": 0,
+              "M09": 3,
+              "M12": 0,
+              "M13": 3
+            },
+            "sourceSide": [
+              "clean",
+              "fresh",
+              "sort",
+              "repack",
+              "parcel-hill",
+              "parcel-pier",
+              "hill",
+              "returns",
+              "waste"
+            ]
+          },
+          "max": {
+            "flaggedByMove": {
+              "M01": 1,
+              "M02": 5,
+              "M03": 0,
+              "M04": 0,
+              "M07": 0,
+              "M05": 2,
+              "M06": 3,
+              "M10": 2,
+              "M11": 0,
+              "M08": 3,
+              "M09": 0,
+              "M12": 3,
+              "M13": 0
+            },
+            "sourceSide": [
+              "misprint",
+              "sort",
+              "repack",
+              "parcel-hill",
+              "parcel-pier",
+              "hill",
+              "returns",
+              "hold"
+            ]
+          }
+        }
+      },
+      {
+        "id": "returns",
+        "kind": "return",
+        "units": 4,
+        "min": 0,
+        "max": 4,
+        "status": "possible",
+        "proof": {
+          "min": {
+            "flaggedByMove": {
+              "M01": 1,
+              "M02": 5,
+              "M03": 0,
+              "M04": 0,
+              "M07": 0,
+              "M05": 2,
+              "M06": 3,
+              "M10": 2,
+              "M11": 0,
+              "M08": 3,
+              "M09": 0,
+              "M12": 3,
+              "M13": 0
+            },
+            "sourceSide": [
+              "clean",
+              "fresh",
+              "sort",
+              "repack",
+              "parcel-hill",
+              "parcel-wharf",
+              "hill",
+              "wharf",
+              "waste"
+            ]
+          },
+          "max": {
+            "flaggedByMove": {
+              "M01": 1,
+              "M02": 5,
+              "M03": 0,
+              "M04": 0,
+              "M07": 0,
+              "M05": 2,
+              "M06": 3,
+              "M10": 1,
+              "M11": 1,
+              "M08": 0,
+              "M09": 3,
+              "M12": 0,
+              "M13": 3
+            },
+            "sourceSide": [
+              "misprint",
+              "sort",
+              "repack",
+              "parcel-hill",
+              "parcel-wharf",
+              "hill",
+              "wharf",
+              "hold"
+            ]
+          }
+        }
+      },
+      {
+        "id": "hold",
+        "kind": "stock",
+        "units": 1,
+        "min": 1,
+        "max": 1,
+        "status": "certain",
+        "proof": {
+          "min": {
+            "flaggedByMove": {
+              "M01": 1,
+              "M02": 5,
+              "M03": 0,
+              "M04": 0,
+              "M07": 0,
+              "M05": 1,
+              "M06": 4,
+              "M10": 0,
+              "M11": 1,
+              "M08": 1,
+              "M09": 3,
+              "M12": 1,
+              "M13": 3
+            },
+            "sourceSide": [
+              "clean",
+              "fresh",
+              "sort",
+              "repack",
+              "parcel-hill",
+              "parcel-wharf",
+              "parcel-pier",
+              "hill",
+              "wharf",
+              "returns",
+              "waste"
+            ]
+          },
+          "max": {
+            "flaggedByMove": {
+              "M01": 1,
+              "M02": 5,
+              "M03": 0,
+              "M04": 0,
+              "M07": 0,
+              "M05": 5,
+              "M06": 0,
+              "M10": 5,
+              "M11": 0,
+              "M08": 0,
+              "M09": 0,
+              "M12": 0,
+              "M13": 0
+            },
+            "sourceSide": [
+              "misprint",
+              "sort",
+              "repack",
+              "parcel-hill",
+              "parcel-wharf",
+              "parcel-pier",
+              "hill",
+              "wharf",
+              "returns"
+            ]
+          }
+        }
+      },
+      {
+        "id": "waste",
+        "kind": "waste",
+        "units": 1,
+        "min": 0,
+        "max": 0,
+        "status": "excluded",
+        "proof": {
+          "min": {
+            "flaggedByMove": {
+              "M01": 1,
+              "M02": 5,
+              "M03": 0,
+              "M04": 0,
+              "M07": 0,
+              "M05": 1,
+              "M06": 4,
+              "M10": 0,
+              "M11": 1,
+              "M08": 1,
+              "M09": 3,
+              "M12": 1,
+              "M13": 3
+            },
+            "sourceSide": [
+              "clean",
+              "fresh",
+              "sort",
+              "repack",
+              "parcel-hill",
+              "parcel-wharf",
+              "parcel-pier",
+              "hill",
+              "wharf",
+              "returns"
+            ]
+          },
+          "max": {
+            "flaggedByMove": {
+              "M01": 1,
+              "M02": 5,
+              "M03": 0,
+              "M04": 0,
+              "M07": 0,
+              "M05": 5,
+              "M06": 0,
+              "M10": 5,
+              "M11": 0,
+              "M08": 0,
+              "M09": 0,
+              "M12": 0,
+              "M13": 0
+            },
+            "sourceSide": [
+              "misprint",
+              "sort",
+              "repack",
+              "parcel-hill",
+              "parcel-wharf",
+              "parcel-pier",
+              "hill",
+              "wharf",
+              "returns",
+              "hold"
+            ]
+          }
+        }
+      }
+    ],
+    "groups": [
+      {
+        "id": "customers",
+        "members": [
+          "hill",
+          "wharf"
+        ],
+        "units": 8,
+        "min": 1,
+        "max": 5,
+        "status": "certain",
+        "proof": {
+          "min": {
+            "flaggedByMove": {
+              "M01": 1,
+              "M02": 5,
+              "M03": 0,
+              "M04": 0,
+              "M07": 0,
+              "M05": 1,
+              "M06": 4,
+              "M10": 0,
+              "M11": 1,
+              "M08": 1,
+              "M09": 3,
+              "M12": 1,
+              "M13": 3
+            },
+            "sourceSide": [
+              "clean",
+              "waste"
+            ]
+          },
+          "max": {
+            "flaggedByMove": {
+              "M01": 1,
+              "M02": 5,
+              "M03": 0,
+              "M04": 0,
+              "M07": 0,
+              "M05": 5,
+              "M06": 0,
+              "M10": 5,
+              "M11": 0,
+              "M08": 0,
+              "M09": 0,
+              "M12": 0,
+              "M13": 0
+            },
+            "sourceSide": [
+              "misprint",
+              "hold"
+            ]
+          }
+        },
+        "sumOfMaxima": 8
+      },
+      {
+        "id": "packed",
+        "members": [
+          "hill",
+          "wharf",
+          "returns"
+        ],
+        "units": 12,
+        "min": 5,
+        "max": 5,
+        "status": "certain",
+        "proof": {
+          "min": {
+            "flaggedByMove": {
+              "M01": 1,
+              "M02": 5,
+              "M03": 0,
+              "M04": 0,
+              "M07": 0,
+              "M05": 1,
+              "M06": 4,
+              "M10": 0,
+              "M11": 1,
+              "M08": 1,
+              "M09": 3,
+              "M12": 1,
+              "M13": 3
+            },
+            "sourceSide": [
+              "clean",
+              "waste"
+            ]
+          },
+          "max": {
+            "flaggedByMove": {
+              "M01": 1,
+              "M02": 5,
+              "M03": 0,
+              "M04": 0,
+              "M07": 0,
+              "M05": 5,
+              "M06": 0,
+              "M10": 5,
+              "M11": 0,
+              "M08": 0,
+              "M09": 0,
+              "M12": 0,
+              "M13": 0
+            },
+            "sourceSide": [
+              "misprint",
+              "hold"
+            ]
+          }
+        },
+        "sumOfMaxima": 12
+      }
+    ],
+    "dispatches": [
+      {
+        "id": "parcel-hill",
+        "units": 6,
+        "min": 1,
+        "max": 5,
+        "status": "certain",
+        "proof": {
+          "min": {
+            "flaggedByMove": {
+              "M01": 1,
+              "M02": 5,
+              "M03": 0,
+              "M04": 0,
+              "M07": 0,
+              "M05": 1,
+              "M06": 4,
+              "M10": 0,
+              "M11": 1,
+              "M08": 1,
+              "M09": 3,
+              "M12": 1,
+              "M13": 3
+            },
+            "sourceSide": [
+              "clean",
+              "fresh",
+              "repack",
+              "parcel-wharf",
+              "parcel-pier",
+              "wharf",
+              "returns",
+              "waste"
+            ]
+          },
+          "max": {
+            "flaggedByMove": {
+              "M01": 1,
+              "M02": 5,
+              "M03": 0,
+              "M04": 0,
+              "M07": 0,
+              "M05": 5,
+              "M06": 0,
+              "M10": 5,
+              "M11": 0,
+              "M08": 0,
+              "M09": 0,
+              "M12": 0,
+              "M13": 0
+            },
+            "sourceSide": [
+              "misprint",
+              "hold"
+            ]
+          }
+        },
+        "outside": 5,
+        "returned": 1
+      },
+      {
+        "id": "parcel-wharf",
+        "units": 3,
+        "min": 0,
+        "max": 3,
+        "status": "possible",
+        "proof": {
+          "min": {
+            "flaggedByMove": {
+              "M01": 1,
+              "M02": 5,
+              "M03": 0,
+              "M04": 0,
+              "M07": 0,
+              "M05": 2,
+              "M06": 3,
+              "M10": 1,
+              "M11": 1,
+              "M08": 0,
+              "M09": 3,
+              "M12": 0,
+              "M13": 3
+            },
+            "sourceSide": [
+              "clean",
+              "fresh",
+              "sort",
+              "repack",
+              "parcel-hill",
+              "parcel-pier",
+              "hill",
+              "returns",
+              "waste"
+            ]
+          },
+          "max": {
+            "flaggedByMove": {
+              "M01": 1,
+              "M02": 5,
+              "M03": 0,
+              "M04": 0,
+              "M07": 0,
+              "M05": 2,
+              "M06": 3,
+              "M10": 2,
+              "M11": 0,
+              "M08": 3,
+              "M09": 0,
+              "M12": 3,
+              "M13": 0
+            },
+            "sourceSide": [
+              "misprint",
+              "sort",
+              "repack",
+              "parcel-hill",
+              "parcel-pier",
+              "hill",
+              "returns",
+              "hold"
+            ]
+          }
+        },
+        "outside": 3,
+        "returned": 0
+      },
+      {
+        "id": "parcel-pier",
+        "units": 3,
+        "min": 0,
+        "max": 3,
+        "status": "possible",
+        "proof": {
+          "min": {
+            "flaggedByMove": {
+              "M01": 1,
+              "M02": 5,
+              "M03": 0,
+              "M04": 0,
+              "M07": 0,
+              "M05": 2,
+              "M06": 3,
+              "M10": 1,
+              "M11": 1,
+              "M08": 3,
+              "M09": 0,
+              "M12": 3,
+              "M13": 0
+            },
+            "sourceSide": [
+              "clean",
+              "fresh",
+              "sort",
+              "repack",
+              "parcel-hill",
+              "parcel-wharf",
+              "hill",
+              "wharf",
+              "returns",
+              "waste"
+            ]
+          },
+          "max": {
+            "flaggedByMove": {
+              "M01": 1,
+              "M02": 5,
+              "M03": 0,
+              "M04": 0,
+              "M07": 0,
+              "M05": 2,
+              "M06": 3,
+              "M10": 2,
+              "M11": 0,
+              "M08": 0,
+              "M09": 3,
+              "M12": 0,
+              "M13": 3
+            },
+            "sourceSide": [
+              "misprint",
+              "sort",
+              "repack",
+              "parcel-hill",
+              "parcel-wharf",
+              "hill",
+              "wharf",
+              "returns",
+              "hold"
+            ]
+          }
+        },
+        "outside": 0,
+        "returned": 3
+      }
+    ],
+    "review": {
+      "hold": [
+        "returns",
+        "hold"
+      ],
+      "customers": [
+        "hill",
+        "wharf"
+      ],
+      "wasteRecords": [],
+      "history": [
+        "parcel-hill",
+        "parcel-wharf",
+        "parcel-pier"
+      ]
+    }
+  }
+}
